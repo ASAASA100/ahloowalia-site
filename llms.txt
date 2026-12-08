@@ -9,8 +9,8 @@
 - [Home and AI operating system overview](https://www.ahloowalia.com/): what an AI operating system adds on top of any large language model, as a layered model and a city analogy.
 
 ## About the author
-- Certifications include ISACA CGEIT, ITIL AI Governance Unlocked, CXO Transform AI Governance and Ethics Leader, PMI CPMAI+, TOGAF 9.2, HOBA Business Transformation Architect, IASSC Lean Six Sigma Green Belt, PRINCE2 Practitioner, ITIL 4 Foundation.
-- Sector experience: insurance, banking and capital markets, retail, telecommunications and enterprise transformation.
+- Certifications include ISACA CGEIT, ITIL AI Governance Unlocked, CXO Transform AI Governance and Ethics Leader, PMI CPMAI+, TOGAF 9.2, HOBA Business Transformation Architect, IASSC Lean Six Sigma Green Belt, PRINCE2 Practitioner, ITIL 4 Foundation, AI ROI Black Belt, APMG Change Management Foundation.
+- Sector experience: insurance, banking, capital markets, retail, telecommunications and intelligent enterprise transformation.
 - Contact: ajit@ahloowalia.com
 
 ## Not for indexing
