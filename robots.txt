@@ -1,3 +1,22 @@
+# ahloowalia.com: public guides are open to search and AI answer engines; briefings are private.
 User-agent: *
+Allow: /
 Disallow: /briefings/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /briefings/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /briefings/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /briefings/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /briefings/
+
 Sitemap: https://www.ahloowalia.com/sitemap.xml

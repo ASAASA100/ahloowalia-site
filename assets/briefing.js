@@ -38,7 +38,7 @@ function view(k){var c=S.content||{},h='';
  }
  return h}
 function render(){var c=S.content||{},m=c.meta||{},hero=c.hero||{};
- $('gate').style.display='none';var a=$('app');a.hidden=false;
+ $('gate').style.display='none';var bz=$('bviz');if(bz)bz.style.display='none';var a=$('app');a.hidden=false;
  a.innerHTML='<section class="hero" style="padding-bottom:20px"><div class="wrap"><span class="eyebrow">'+esc(hero.eyebrow||'Briefing')+(S.firstName?' · '+esc(S.firstName):'')+'</span><h1>'+esc(hero.title)+'</h1><p class="lead">'+esc(hero.lead)+'</p>'+
   '<div class="bmeta"><span>Ref '+esc(m.ref)+'</span><span>Version '+esc(S.version)+'</span><span>Prepared '+esc(m.prepared)+'</span><span>Valid until '+esc(m.validUntil)+'</span><a href="#" id="out">Sign out</a></div></div></section>'+
   '<section style="padding-top:0"><div class="wrap"><div class="btabs" role="tablist">'+TABS.map(function(t,i){return '<button role="tab" data-k="'+t[0]+'" aria-selected="'+(i===0)+'">'+t[1]+'</button>'}).join('')+'</div><div id="bview"></div>'+
