@@ -144,3 +144,5 @@ details.faq p{margin-top:10px}
 section:not(.band)+section:not(.band){padding-top:4px}
 @media(max-width:600px){.seg span{font-size:0}}
 .badge img[src*="iassc"],.badge img[src*="ai-roi"],.badge img[src*="andersen"]{border-radius:50%}
+
+.p40{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.p40c p{margin:8px 0}.p40d{display:inline-block;font:600 12px/1 'Space Grotesk',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#22D3EE;border:1px solid rgba(34,211,238,.4);border-radius:999px;padding:6px 10px;margin-bottom:10px}.btabs{flex-wrap:wrap}@media(max-width:760px){.p40{grid-template-columns:1fr}}
