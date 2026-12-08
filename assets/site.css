@@ -85,3 +85,16 @@ footer.site a{color:var(--muted)}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.85rem;color:var(--muted);margin-top:10px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .walk{margin-top:14px;min-height:64px}
+/* ---- Briefings (v1.3) ---- */
+.inp{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:16px Inter,sans-serif;min-height:46px}
+.inp:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+#code{letter-spacing:.2em;text-transform:uppercase}
+.btn[disabled]{opacity:.6;cursor:wait}
+.btabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 24px}
+.btabs button{background:var(--surface2);color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font:600 .9rem Inter;cursor:pointer;min-height:44px}
+.btabs button[aria-selected=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.bmeta{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:.85rem;color:var(--muted);margin-top:10px}
+.foryou{border:1px solid var(--accent2);background:rgba(34,211,238,.06);border-radius:14px;padding:22px;margin-top:22px}
+.foryou h3{color:var(--accent2)}
+.heard li{margin:8px 0;color:var(--muted)}
+video.bvid{width:100%;max-width:820px;border-radius:14px;border:1px solid var(--line);background:#000}

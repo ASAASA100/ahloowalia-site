@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /briefings/
+Sitemap: https://www.ahloowalia.com/sitemap.xml
