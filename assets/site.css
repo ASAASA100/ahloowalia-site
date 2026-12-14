@@ -157,13 +157,16 @@ section:not(.band)+section:not(.band){padding-top:4px}
 .rmx-ms{position:absolute;top:9px;width:22px;height:22px;transform:translateX(-50%) rotate(45deg);border-radius:4px;background:#EEF1FA;border:0;cursor:pointer}
 .rmx-now{position:absolute;top:0;bottom:0;width:2px;background:#22D3EE;box-shadow:0 0 8px #22D3EE;pointer-events:none}
 
-.lad{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:end;height:560px;padding:8px 0 0;position:relative}
+.lad{display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:12px;align-items:end;padding:8px 0 0;position:relative}
 .lad-col+.lad-col .lad-step{position:relative}
 .lad-col{display:flex;flex-direction:column;justify-content:flex-end;height:100%}
-.lad-step{min-height:250px;background:linear-gradient(180deg,rgba(99,102,241,.22),rgba(17,26,51,.9));border:1px solid rgba(148,163,184,.25);border-top:3px solid #22D3EE;border-radius:14px 14px 6px 6px;padding:16px;display:flex;flex-direction:column;overflow:hidden}
+.lad-step{background:linear-gradient(180deg,rgba(99,102,241,.22),rgba(17,26,51,.9));border:1px solid rgba(148,163,184,.25);border-top:3px solid #22D3EE;border-radius:14px 14px 6px 6px;padding:16px;display:flex;flex-direction:column;overflow:hidden}
 .lad-step h3{margin:2px 0 8px;font-size:19px}.lad-step p{margin:0 0 8px;font-size:14px;line-height:1.5}
 .lad-day{font:600 11px 'Space Grotesk',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#22D3EE}
 .lad-lv{font:700 26px 'Space Grotesk',sans-serif;color:var(--ink);line-height:1.1}
 .lad-ev{margin-top:auto!important;font-size:13px!important;color:var(--ink)}
 .lad-stage{margin-top:10px;text-align:center;font:600 13px 'Space Grotesk',sans-serif;color:var(--ink)}
-@media(max-width:760px){.lad{grid-template-columns:1fr;height:auto}.lad::before{display:none}.lad-step{height:auto!important}}
+@media(max-width:760px){.lad{grid-template-columns:1fr!important;height:auto}.lad-step{min-height:0}.lad::before{display:none}.lad-step{min-height:0!important}}
+
+.lad-beyond{border-style:dashed;border-top:3px dashed #A78BFA;background:linear-gradient(180deg,rgba(167,139,250,.18),rgba(17,26,51,.9))}.lad-beyond .lad-day{color:#A78BFA}
+@media(max-width:900px){.lad{grid-template-columns:1fr!important}.lad-step{min-height:0!important}}
