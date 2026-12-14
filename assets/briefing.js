@@ -1,4 +1,4 @@
-/* PPX briefings v1.5: code-gated personal briefing. Content comes only from Supabase after a valid code. */
+/* PPX briefings v1.6: code-gated personal briefing. Content comes only from Supabase after a valid code. */
 (function(){
 'use strict';
 var API='https://enkwzrurcvqhzsplvvnt.supabase.co/rest/v1/rpc/', KEY='sb_publishable_9ghwyNPw5C9Mc3q7fUQoaQ_37mBbbpa';
@@ -47,7 +47,11 @@ function view(k){var c=S.content||{},h='';
  } else if(k==='next'){var n=c.nextSteps||{};
   h+='<div class="card" style="padding:34px"><h2>'+esc(n.title)+'</h2><p style="margin:10px 0 18px">'+esc(n.text)+'</p><ul class="heard">'+(n.options||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><div class="btns" style="margin-top:20px"><a class="btn" id="cta" href="mailto:'+esc(n.email)+'?subject='+encodeURIComponent('Briefing '+((c.meta||{}).ref||'')+': '+(n.title||'next step'))+'">Reply to Ajit</a></div><p style="margin-top:10px">'+esc(n.email)+'</p></div>';
  } else {var pg=(c.pages||{})[k]||{};
-  h+='<h2>'+esc(pg.title)+'</h2><p style="margin-bottom:22px">'+esc(pg.intro)+'</p><div class="grid g3">'+secs(pg.sections)+'</div>';
+  h+='<h2>'+esc(pg.title)+'</h2><p style="margin-bottom:22px">'+esc(pg.intro)+'</p>';
+  if(pg.ladder&&pg.ladder.length){var L=pg.ladder;
+   h+='<div class="lad" role="list" aria-label="Learning path: '+L.length+' levels">'+L.map(function(x,i){return '<div class="lad-col" role="listitem"><div class="lad-step" style="height:'+(52+i*14)+'%"><div class="lad-day">'+esc(x.day)+'</div><div class="lad-lv">Level '+(i+1)+'</div><h3>'+esc(x.name)+'</h3><p>'+esc(x.can)+'</p><p class="lad-ev"><strong>Evidence:</strong> '+esc(x.evidence)+'</p></div><div class="lad-stage">'+esc(x.stage||'')+'</div></div>'}).join('')+'</div>';
+   if(pg.ladderNote)h+='<p class="note" style="margin-top:14px">'+esc(pg.ladderNote)+'</p>';
+  } else h+='<div class="grid g3">'+secs(pg.sections)+'</div>';
   h+='<div class="foryou"><h3>For you</h3><ul class="heard">'+(pg.forYou||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>';
   var pub={governance:'governance.html',responsible:'responsible-ai.html',workflow:'workflow-delivery.html'}[k];
   if(pub)h+='<p style="margin-top:18px">Background reading: <a href="../'+pub+'">the public guide</a>.</p>';
