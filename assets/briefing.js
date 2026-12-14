@@ -1,4 +1,4 @@
-/* PPX briefings v1.4: code-gated personal briefing. Content comes only from Supabase after a valid code. */
+/* PPX briefings v1.5: code-gated personal briefing. Content comes only from Supabase after a valid code. */
 (function(){
 'use strict';
 var API='https://enkwzrurcvqhzsplvvnt.supabase.co/rest/v1/rpc/', KEY='sb_publishable_9ghwyNPw5C9Mc3q7fUQoaQ_37mBbbpa';
@@ -35,6 +35,15 @@ function view(k){var c=S.content||{},h='';
   h+='<h2>The 40-day plan</h2><p style="margin-bottom:22px">Four ten-day stages. Each ends with something you keep.</p><div class="p40">'+(c.plan40||[]).map(function(x,i){return '<div class="card p40c"><div class="p40d">'+esc(x.days)+'</div><h3>'+(i+1)+'. '+esc(x.title)+'</h3><p><strong style="color:var(--ink)">Goal:</strong> '+esc(x.goal)+'</p><ul class="heard">'+(x.activities||[]).map(function(a){return '<li>'+esc(a)+'</li>'}).join('')+'</ul><p><strong style="color:var(--ink)">You come away with:</strong> '+esc(x.outcome)+'</p><p class="note"><strong>My support:</strong> '+esc(x.support)+'</p></div>'}).join('')+'</div>';
  } else if(k==='possible'){var po=c.possible||{};
   h+='<h2>'+esc(po.title)+'</h2><p style="margin-bottom:22px">'+esc(po.intro)+'</p><div class="grid g2">'+(po.items||[]).map(function(x){return '<div class="card"><h3>'+esc(x.h)+'</h3><p><strong style="color:var(--ink)">The pain:</strong> '+esc(x.pain)+'</p><p><strong style="color:var(--ink)">What AI does:</strong> '+esc(x.how)+'</p><p class="note"><strong>Helps:</strong> '+esc(x.kpi)+' · <strong>Measure:</strong> '+esc(x.measure)+'</p></div>'}).join('')+'</div><p class="note" style="margin-top:18px">'+esc(po.note)+'</p>';
+ } else if(k==='roadmap'){var R=c.roadmap||{},TR=R.tracks||[],IT=R.items||[],MS=R.milestones||[];
+  var pc=function(d){return ((d-1)/40*100).toFixed(3)};
+  h+='<h2>'+esc(R.title||'Your 40-day roadmap')+'</h2><p style="margin-bottom:16px">'+esc(R.intro||'')+'</p>';
+  h+='<div class="rmx-tools"><label for="rmday">Day</label><input type="range" id="rmday" min="1" max="40" value="1"><output id="rmdayo">Day 1</output></div>';
+  h+='<div class="rmx" id="rmx"><div class="rmx-in"><div class="rmx-row rmx-head"><div class="rmx-lab">Stage</div><div class="rmx-st">'+[['Learn','1–10'],['Explore','11–20'],['Try','21–30'],['Show','31–40']].map(function(x){return '<div><b>'+x[0]+'</b><span>Days '+x[1]+'</span></div>'}).join('')+'</div></div>';
+  TR.forEach(function(t){h+='<div class="rmx-row"><div class="rmx-lab"><i style="background:'+esc(t.c)+'"></i>'+esc(t.n)+'</div><div class="rmx-lane">'+IT.filter(function(x){return x.t===t.k}).map(function(x){return '<button class="rmx-bar" data-id="'+esc(x.id)+'" style="left:'+pc(x.s)+'%;width:calc('+((x.e-x.s+1)/40*100).toFixed(3)+'% - 3px);background:'+esc(t.c)+'" title="'+esc(x.n)+'">'+esc(x.n)+'</button>'}).join('')+'</div></div>'});
+  h+='<div class="rmx-row"><div class="rmx-lab"><i style="background:var(--ink)"></i>Milestones</div><div class="rmx-lane">'+MS.map(function(m,i){return '<button class="rmx-ms" data-ms="'+i+'" style="left:calc('+pc(m.d)+'% + 1.1%)" title="'+esc(m.n)+'" aria-label="'+esc(m.n)+', day '+m.d+'"></button>'}).join('')+'</div></div>';
+  h+='<div class="rmx-now" id="rmnow"></div></div></div>';
+  h+='<div class="grid g2" style="margin-top:16px"><div class="card" id="rmdet" aria-live="polite"><h3>Select an item</h3><p>Choose a bar or milestone to see what happens, what you come away with and how I support you.</p></div><div class="card"><h3 id="rmacth">Active on day 1</h3><ul class="heard" id="rmact"></ul></div></div>';
  } else if(k==='next'){var n=c.nextSteps||{};
   h+='<div class="card" style="padding:34px"><h2>'+esc(n.title)+'</h2><p style="margin:10px 0 18px">'+esc(n.text)+'</p><ul class="heard">'+(n.options||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><div class="btns" style="margin-top:20px"><a class="btn" id="cta" href="mailto:'+esc(n.email)+'?subject='+encodeURIComponent('Briefing '+((c.meta||{}).ref||'')+': '+(n.title||'next step'))+'">Reply to Ajit</a></div><p style="margin-top:10px">'+esc(n.email)+'</p></div>';
  } else {var pg=(c.pages||{})[k]||{};
@@ -56,6 +65,14 @@ function render(){var c=S.content||{},m=c.meta||{},hero=c.hero||{};TABS=(c.tabs&
  show('overview');}
 var marks={};
 function bind(){var cta=$('cta');if(cta)cta.addEventListener('click',function(){track('cta_click','next')});
+ var rx=$('rmx');if(rx){var c2=(S.content||{}).roadmap||{},IT2=c2.items||[],MS2=c2.milestones||[],TN={};(c2.tracks||[]).forEach(function(t){TN[t.k]=t.n});
+  var det=function(x,lab){$('rmdet').innerHTML='<p class="note" style="margin:0 0 6px">'+esc(lab)+'</p><h3>'+esc(x.n)+'</h3><p><strong style="color:var(--ink)">What happens:</strong> '+esc(x.w)+'</p>'+(x.o?'<p><strong style="color:var(--ink)">You come away with:</strong> '+esc(x.o)+'</p>':'')+(x.sp?'<p><strong style="color:var(--ink)">My support:</strong> '+esc(x.sp)+'</p>':'')};
+  rx.addEventListener('click',function(e){var b=e.target.closest('[data-id],[data-ms]');if(!b)return;
+   if(b.dataset.id){var x=IT2.filter(function(i){return i.id===b.dataset.id})[0];if(x){det(x,(TN[x.t]||'')+' · days '+x.s+'–'+x.e);track('roadmap_item','roadmap')}}
+   else{var m=MS2[+b.dataset.ms];if(m){det({n:m.n,w:m.w,o:m.o},'Milestone · day '+m.d);track('roadmap_item','roadmap')}}});
+  var day=function(d){$('rmdayo').textContent='Day '+d;$('rmacth').textContent='Active on day '+d;var ln=rx.querySelector('.rmx-lane'),nw=$('rmnow');if(ln&&nw)nw.style.left=(ln.offsetLeft+ln.offsetWidth*((d-0.5)/40))+'px';
+   var a=IT2.filter(function(x){return x.s<=d&&x.e>=d});$('rmact').innerHTML=a.length?a.map(function(x){return '<li>'+esc(x.n)+' <span class="note" style="display:inline;padding:0;border:0;background:none">('+esc(TN[x.t]||'')+')</span></li>'}).join(''):'<li>Working time on this week’s task.</li>'};
+  $('rmday').addEventListener('input',function(){day(+this.value)});day(1)}
  var v=$('bvid');if(v){v.addEventListener('play',function(){track('video_play','overview')});
   v.addEventListener('timeupdate',function(){if(!v.duration)return;var p=Math.floor(v.currentTime/v.duration*4)*25;if(p>0&&!marks[p]){marks[p]=1;track('video_progress','overview',p)}})}}
 var prev=load();if(prev&&prev.token){var exp=+String(prev.token).split('.')[2]||0;if(exp*1000>Date.now()){S=prev;render()}else store(null)}

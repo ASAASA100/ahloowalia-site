@@ -146,3 +146,13 @@ section:not(.band)+section:not(.band){padding-top:4px}
 .badge img[src*="iassc"],.badge img[src*="ai-roi"],.badge img[src*="andersen"]{border-radius:50%}
 
 .p40{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.p40c p{margin:8px 0}.p40d{display:inline-block;font:600 12px/1 'Space Grotesk',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#22D3EE;border:1px solid rgba(34,211,238,.4);border-radius:999px;padding:6px 10px;margin-bottom:10px}.btabs{flex-wrap:wrap}@media(max-width:760px){.p40{grid-template-columns:1fr}}
+
+.rmx-tools{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:14px}.rmx-tools input{width:220px;accent-color:#22D3EE}.rmx-tools output{font:700 14px 'Space Grotesk',sans-serif;color:#22D3EE}
+.rmx{position:relative;overflow-x:auto;border:1px solid rgba(148,163,184,.25);border-radius:14px;background:rgba(17,26,51,.6)}.rmx-in{min-width:880px;position:relative}
+.rmx-row{display:grid;grid-template-columns:170px 1fr;min-height:42px;border-bottom:1px solid rgba(148,163,184,.15)}.rmx-row:last-of-type{border-bottom:0}
+.rmx-lab{padding:8px 12px;font:600 13px 'Space Grotesk',sans-serif;color:var(--ink);display:flex;align-items:center;gap:8px}.rmx-lab i{width:10px;height:10px;border-radius:3px;flex:none}
+.rmx-st{display:grid;grid-template-columns:repeat(4,1fr);margin-right:16px}.rmx-st div{padding:8px;text-align:center;border-left:1px solid rgba(148,163,184,.15)}.rmx-st b{display:block;color:var(--ink);font:700 13px 'Space Grotesk',sans-serif}.rmx-st span{font-size:11px}
+.rmx-lane{position:relative;margin-right:16px}.rmx-bar{position:absolute;top:7px;height:28px;border:0;border-radius:7px;padding:0 8px;font:600 11.5px Inter,sans-serif;color:#0A0F1E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;text-align:left}
+.rmx-bar:hover,.rmx-bar:focus-visible,.rmx-ms:hover,.rmx-ms:focus-visible{outline:2px solid #EEF1FA;outline-offset:1px}
+.rmx-ms{position:absolute;top:9px;width:22px;height:22px;transform:translateX(-50%) rotate(45deg);border-radius:4px;background:#EEF1FA;border:0;cursor:pointer}
+.rmx-now{position:absolute;top:0;bottom:0;width:2px;background:#22D3EE;box-shadow:0 0 8px #22D3EE;pointer-events:none}
