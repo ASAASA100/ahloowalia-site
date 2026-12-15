@@ -1,4 +1,4 @@
-/* PPX briefings v1.8: code-gated personal briefing. Content comes only from Supabase after a valid code. */
+/* PPX briefings v1.9: code-gated personal briefing. Content comes only from Supabase after a valid code. */
 (function(){
 'use strict';
 var API='https://enkwzrurcvqhzsplvvnt.supabase.co/rest/v1/rpc/', KEY='sb_publishable_9ghwyNPw5C9Mc3q7fUQoaQ_37mBbbpa';
@@ -47,6 +47,15 @@ function view(k){var c=S.content||{},h='';
  } else if(k==='possible'){var po=c.possible||{};
   h+='<h2>'+esc(po.title)+'</h2><p style="margin-bottom:22px">'+esc(po.intro)+'</p><div class="grid g2">'+(po.items||[]).map(function(x){return '<div class="card"><h3>'+esc(x.h)+'</h3><p><strong style="color:var(--ink)">The pain:</strong> '+esc(x.pain)+'</p><p><strong style="color:var(--ink)">What AI does:</strong> '+esc(x.how)+'</p><p class="note"><strong>Helps:</strong> '+esc(x.kpi)+' · <strong>Measure:</strong> '+esc(x.measure)+'</p></div>'}).join('')+'</div><p class="note" style="margin-top:18px">'+esc(po.note)+'</p>';
  } else if(k==='roadmap'){h+=roadmapHTML(c);
+
+ } else if(k==='principles'){var P=c.principlesPage||{},IT=P.items||[];
+  h+='<h2>'+esc(P.title)+'</h2><p style="margin-bottom:18px">'+esc(P.intro)+'</p>';
+  h+='<div class="pr" id="pr"><div class="pr-list" role="tablist" aria-label="Principles">'+IT.map(function(x,i){return '<button class="pr-it'+(i===0?' on':'')+'" role="tab" aria-selected="'+(i===0)+'" data-pi="'+i+'"><b>'+(i+1)+'</b><span>'+esc(x.h)+'</span></button>'}).join('')+'</div><div class="card pr-det" id="prdet" aria-live="polite"></div></div>';
+  if(P.foundations){var F=P.foundations;
+   h+='<h2 style="margin-top:40px">'+esc(F.title)+'</h2><p style="margin-bottom:16px">'+esc(F.intro)+'</p><div class="fd" id="fd"><div class="fd-roof">'+esc(F.roof)+'</div><div class="fd-cols">'+(F.pillars||[]).map(function(x,i){return '<button class="fd-col'+(i===0?' on':'')+'" data-fi="'+i+'"><b>'+esc(x.h)+'</b><span>'+esc(x.tag)+'</span></button>'}).join('')+'</div><div class="fd-base">'+esc(F.base)+'</div></div><div class="card" id="fddet" style="margin-top:14px" aria-live="polite"></div>';}
+  if(P.smart){var M=P.smart;
+   h+='<h2 style="margin-top:40px">'+esc(M.title)+'</h2><p style="margin-bottom:16px">'+esc(M.intro)+'</p><div class="sm" id="sm">'+(M.parts||[]).map(function(x,i){return '<button class="sm-l'+(i===0?' on':'')+'" data-si="'+i+'" style="--c:'+esc(x.c)+'"><b>'+esc(x.l)+'</b><span>'+esc(x.w)+'</span></button>'}).join('')+'</div><div class="card sm-goal"><p class="note" style="margin:0 0 10px">'+esc(M.goalLabel)+'</p><p class="sm-g" id="smg">'+(M.parts||[]).map(function(x,i){return '<span data-gi="'+i+'" style="--c:'+esc(x.c)+'">'+esc(x.g)+'</span>'}).join(' ')+'</p><p id="smdet" style="margin-top:12px"></p></div>';}
+  if(P.note)h+='<p class="note" style="margin-top:22px">'+esc(P.note)+'</p>';
  } else if(k==='next'){var n=c.nextSteps||{};
   h+='<div class="card" style="padding:34px"><h2>'+esc(n.title)+'</h2><p style="margin:10px 0 18px">'+esc(n.text)+'</p><ul class="heard">'+(n.options||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><div class="btns" style="margin-top:20px"><a class="btn" id="cta" href="mailto:'+esc(n.email)+'?subject='+encodeURIComponent('Briefing '+((c.meta||{}).ref||'')+': '+(n.title||'next step'))+'">Reply to Ajit</a></div><p style="margin-top:10px">'+esc(n.email)+'</p></div>';
  } else {var pg=(c.pages||{})[k]||{};
@@ -80,6 +89,20 @@ function bind(){var cta=$('cta');if(cta)cta.addEventListener('click',function(){
   var day=function(d){$('rmdayo').textContent='Day '+d;$('rmacth').textContent='Active on day '+d;var ln=rx.querySelector('.rmx-lane'),nw=$('rmnow');if(ln&&nw)nw.style.left=(ln.offsetLeft+ln.offsetWidth*((d-0.5)/40))+'px';
    var a=IT2.filter(function(x){return x.s<=d&&x.e>=d});$('rmact').innerHTML=a.length?a.map(function(x){return '<li>'+esc(x.n)+' <span class="note" style="display:inline;padding:0;border:0;background:none">('+esc(TN[x.t]||'')+')</span></li>'}).join(''):'<li>Working time on this week’s task.</li>'};
   $('rmday').addEventListener('input',function(){day(+this.value)});day(1)}
+
+ var pr=$('pr');if(pr){var PP=(S.content||{}).principlesPage||{},PI=PP.items||[];
+  var VIS={workflow:function(){return '<div class="pv-flow">'+['Map today','Remove waste','Redesign','Add AI','Measure'].map(function(t,i){return '<span><b>'+(i+1)+'</b>'+t+'</span>'}).join('<i aria-hidden="true">→</i>')+'</div>'},
+   outcomes:function(){return '<div class="pv-flow">'+['Output: what we produce','Outcome: what changes','Business result: the number that moves'].map(function(t){return '<span>'+t+'</span>'}).join('<i aria-hidden="true">→</i>')+'</div>'},
+   context:function(){return '<div class="pv-stack">'+['Role','Context and sources','Task','Format','What good looks like'].map(function(t,i){return '<span style="opacity:'+(0.72+i*0.07)+'">'+t+'</span>'}).join('')+'</div>'},
+   voice:function(){return '<div class="pv-bar"><span style="width:90%">You speak it: AI drafts 90%</span><span style="width:10%" title="You refine and check">10%</span></div>'},
+   onwork:function(){return '<div class="pv-flow"><span>Working in your work: doing the tasks</span><i aria-hidden="true">+</i><span>Working on your work: improving how the tasks get done</span></div>'},
+   roi:function(){return '<div class="pv-flow"><span>Revenue up</span><span>Cost down</span><span>Risk down</span><span>Time to market faster</span></div>'},
+   smart:function(){return '<p class="note" style="margin:0">See the SMART goal builder below.</p>'},foundations:function(){return '<p class="note" style="margin:0">See the foundations diagram below.</p>'}};
+  var pd=function(i){var x=PI[i];if(!x)return;pr.querySelectorAll('.pr-it').forEach(function(b){var on=+b.dataset.pi===i;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+   $('prdet').innerHTML='<p class="note" style="margin:0 0 8px">Principle '+(i+1)+' of '+PI.length+'</p><h3>'+esc(x.h)+'</h3><p>'+esc(x.means)+'</p>'+(x.visual&&VIS[x.visual]?VIS[x.visual]():'')+'<div class="grid g2" style="margin-top:14px;gap:12px"><div><strong style="color:var(--ink)">Try this</strong><p>'+esc(x.try)+'</p></div><div><strong style="color:var(--ink)">What good looks like</strong><p>'+esc(x.wglw)+'</p></div></div><div class="btns" style="margin-top:12px"><button class="btn" data-step="-1"'+(i===0?' disabled':'')+'>Previous</button><button class="btn" data-step="1"'+(i===PI.length-1?' disabled':'')+'>Next</button></div>';cur=i};
+  var cur=0;pr.addEventListener('click',function(e){var b=e.target.closest('[data-pi]');if(b){pd(+b.dataset.pi);track('principle','principles');return}var st=e.target.closest('[data-step]');if(st)pd(cur+(+st.dataset.step))});pd(0);
+  var fd=$('fd'),FD=(PP.foundations||{}).pillars||[];if(fd){var fdd=function(i){fd.querySelectorAll('.fd-col').forEach(function(b){b.classList.toggle('on',+b.dataset.fi===i)});var x=FD[i];$('fddet').innerHTML='<h3>'+esc(x.h)+'</h3><p>'+esc(x.p)+'</p><p><strong style="color:var(--ink)">Check:</strong> '+esc(x.check)+'</p>'};fd.addEventListener('click',function(e){var b=e.target.closest('[data-fi]');if(b)fdd(+b.dataset.fi)});fdd(0)}
+  var sm=$('sm'),SM=(PP.smart||{}).parts||[];if(sm){var sd=function(i){sm.querySelectorAll('.sm-l').forEach(function(b){b.classList.toggle('on',+b.dataset.si===i)});$('smg').querySelectorAll('[data-gi]').forEach(function(g){g.classList.toggle('on',+g.dataset.gi===i)});var x=SM[i];$('smdet').innerHTML='<strong style="color:var(--ink)">'+esc(x.w)+':</strong> '+esc(x.q)};sm.addEventListener('click',function(e){var b=e.target.closest('[data-si]');if(b)sd(+b.dataset.si)});$('smg').addEventListener('click',function(e){var g=e.target.closest('[data-gi]');if(g)sd(+g.dataset.gi)});sd(0)}}
  var v=$('bvid');if(v){v.addEventListener('play',function(){track('video_play','overview')});
   v.addEventListener('timeupdate',function(){if(!v.duration)return;var p=Math.floor(v.currentTime/v.duration*4)*25;if(p>0&&!marks[p]){marks[p]=1;track('video_progress','overview',p)}})}}
 var prev=load();if(prev&&prev.token){var exp=+String(prev.token).split('.')[2]||0;if(exp*1000>Date.now()){S=prev;render()}else store(null)}
