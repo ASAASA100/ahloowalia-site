@@ -1,0 +1,5 @@
+# Reviewed false positive (AAP-SEC-GL-211226). Public by design:
+#  - Supabase publishable key in assets/briefing.js: browser key; it can only EXECUTE public.ppx_login / public.ppx_track
+#    (security-definer RPCs). No table access; storage/realtime have RLS on with no public policies (checked 21 Dec 2026).
+# Only this exact finding is ignored; any new finding still fails the scan.
+86c68a653ff04ad029d3e2350b502bb51f9411cd:assets/briefing.js:generic-api-key:4
