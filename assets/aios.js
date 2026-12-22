@@ -1,4 +1,4 @@
-/* PPX-P1 v1.2 — AIOS diagrams: 3D layer stack + city map. Educational analogies, not a live system view. */
+/* PPX-P1 v1.3 — AIOS diagrams: 3D layer stack + city map, industry use cases with narrated city journeys. Educational illustrations, not a live system view. */
 (function(){
 'use strict';
 var $=function(id){return document.getElementById(id)};
@@ -18,15 +18,35 @@ var LAY=[
  ["Enablement","Role-based training, playbooks and guided use in the tools","Role-based training; CPMAI","Build the skills to run it.","Capable people and real adoption"],
  ["Outcomes and jobs to be done","Use cases, KPIs and benefits, measured before and after","Balanced Scorecard; OKR","Show the job done and the value realised.","Measured business outcomes"]];
 var LC=["#334155","#312E81","#1E3A8A","#0E7490","#047857","#B45309","#9D174D"];
+
+/* ---------- 0. Industry use cases (illustrative) ---------- */
+var USE={
+ general:{name:"General",title:"A question becomes a governed, measured answer",layers:null,walk:null},
+ bank:{name:"Retail banking",title:"Mortgage application to decision",
+  layers:["A model reads payslips and statements and drafts the credit narrative.","Credit policy, affordability rules, product terms and the customer's history, each with its source.","Document extraction, routing and the underwriting assistant run the same way on every file.","Creditworthiness assessment is high-risk under the EU AI Act: a named underwriter decides, and every step is logged.","The lending journey is redesigned so the AI removes chasing and re-keying.","Underwriters and advisers are trained to challenge the draft, not just accept it.","Time to decision, approval quality and complaints, measured before and after."],
+  walk:[["front","A customer applies for a mortgage through the app, and an adviser asks the system to prepare the file."],["hall","The command centre recognises a credit decision. That is high-risk, so a human approval step is added automatically."],["gate","Access control lets only the underwriting team see the customer's financial data, in line with GDPR."],["transit","The router sends document reading to a low-cost model and the credit narrative to a stronger one."],["library","The knowledge base supplies the bank's credit policy, affordability rules and product terms, each with its source."],["university","The underwriting skill drafts a decision memo with the evidence, in the same structure every time."],["records","The underwriter approves or declines. The memo, the sources and the approval are logged for audit and the regulator."],["expo","The dashboard tracks time to decision, approval quality and complaints against the baseline."]]},
+ ins:{name:"Insurance",title:"Motor claim, from first notice to settlement",
+  layers:["Models read the claim form and photos and summarise the damage.","Policy wordings, coverage rules, repair costs and past claims, each with its source.","Claim triage, document reading and the claims assistant run consistently on every claim.","Settlement stays with a named claims handler; fraud flags and decisions are logged and explainable.","The claims journey is redesigned so simple claims move quickly and complex ones get expert time.","Handlers learn to check the draft coverage position and spot when to escalate.","Claim cycle time, claims leakage and customer satisfaction, measured before and after."],
+  walk:[["front","A policyholder reports a car accident by chat and uploads photos of the damage."],["hall","The command centre sorts the claim: simple and low value, or complex. Anything with fraud indicators goes to a specialist."],["gate","Access control limits the claim file to the claims team, with personal data protected."],["transit","The router sends the photos to an image model and the summary to a language model, each chosen for cost and quality."],["library","The knowledge base checks the policy wording and coverage, and pulls typical repair costs."],["university","The claims skill drafts the coverage position and a suggested reserve for the handler."],["records","The handler confirms the settlement. The evidence, the decision and the approval are logged for audit."],["expo","The dashboard shows claim cycle time, leakage and customer satisfaction against the baseline."]]},
+ pharma:{name:"Pharmaceuticals",title:"Adverse-event report to safety submission",
+  layers:["A model reads free-text reports and drafts a structured safety case.","Product labels, medical coding dictionaries, SOPs and previous cases, each with its source.","Case intake, coding and the case-processing assistant run the same way on every report.","Validated processes and a full audit trail support GxP and pharmacovigilance inspections; a safety physician signs off.","Case processing is redesigned so reviewers spend time on medical judgement, not data entry.","Safety staff are trained on where the AI helps and where human medical review is required.","On-time submission rate, case quality and backlog, measured before and after."],
+  walk:[["front","A doctor reports a possible side effect by email to the medical information team."],["hall","The command centre recognises a possible adverse event and starts the regulatory reporting clock. Serious cases jump the queue."],["gate","Access control protects the patient's health data, a special category under GDPR."],["transit","The router picks a model suited to medical text for the extraction work."],["library","The knowledge base supplies the product label, medical coding terms and the case-processing SOP."],["university","The case-processing skill drafts a coded case for the safety reviewer to check."],["records","A safety physician reviews and signs off. Every change is recorded in a validated audit trail."],["expo","The dashboard tracks on-time submissions, case quality and backlog."]]},
+ retail:{name:"Retail value chain",title:"Demand signal to replenished shelf",
+  layers:["Models explain the forecast in plain language and draft supplier messages.","Sales history, promotions calendar, supplier lead times and stock positions, each with its source.","Overnight forecasts, replenishment proposals and exception alerts run on schedule.","Buyers approve purchase orders above agreed limits; supplier and pricing data stays permissioned.","Planning, buying and store operations work from one connected process, not separate spreadsheets.","Buyers and store managers learn to act on exceptions instead of building reports.","On-shelf availability, waste and working capital, measured before and after."],
+  walk:[["front","A store manager asks why a fast-selling line keeps going out of stock."],["hall","The command centre ranks the issue by lost sales and passes it to the replenishment workflow."],["gate","Access control opens the sales, stock and supplier data this role is allowed to see."],["power","The overnight forecast job has already refreshed demand for every store and product."],["library","The knowledge base adds the promotions calendar and supplier lead times, with sources."],["university","The replenishment skill proposes order quantities and drafts a note to the supplier."],["records","The buyer approves the purchase order, and the approval is logged against the agreed limits."],["expo","The dashboard tracks on-shelf availability, waste and working capital."]]}
+};
+var useK="general";
 var ana="Skyscraper",selL=3,rx=62,rz=-35,expl=1;
 function drawStack(){var st=$("stack");if(!st)return;
  st.style.transform="rotateX("+rx+"deg) rotateZ("+rz+"deg)";
  st.innerHTML=LAY.map(function(l,i){return '<div class="layer'+(i===0?' base':'')+(i===selL?' sel':'')+'" data-l="'+i+'" style="background-color:'+LC[i]+';transform:translateZ('+((i-3)*52*expl)+'px)" tabindex="0" role="button" aria-label="Layer '+i+': '+esc(l[0])+'"><span>'+i+'. '+esc(ANA[ana][i])+'</span></div>'}).join("");
  var l=LAY[selL];
- $("ldet").innerHTML='<h3>'+selL+'. '+esc(l[0])+'</h3><p><b>'+esc(ana)+' analogy:</b> '+esc(ANA[ana][selL])+'</p><p><b>What it holds:</b> '+esc(l[1])+'</p><p><b>Aligns to:</b> '+esc(l[2])+'</p><p><b>Job to be done:</b> '+esc(l[3])+'</p><p><b>Business outcome:</b> '+esc(l[4])+'</p>';}
+ $("ldet").innerHTML='<h3>'+selL+'. '+esc(l[0])+'</h3><p><b>'+esc(ana)+' analogy:</b> '+esc(ANA[ana][selL])+'</p><p><b>What it holds:</b> '+esc(l[1])+'</p><p><b>Aligns to:</b> '+esc(l[2])+'</p><p><b>Job to be done:</b> '+esc(l[3])+'</p><p><b>Business outcome:</b> '+esc(l[4])+'</p>'+(USE[useK].layers?'<p class="uc"><b>In '+esc(USE[useK].name.toLowerCase())+' ('+esc(USE[useK].title.toLowerCase())+'):</b> '+esc(USE[useK].layers[selL])+'</p>':'');}
 function initStack(){if(!$("stack"))return;
  var sa=$("sAna");sa.innerHTML=Object.keys(ANA).map(function(a){return '<option>'+esc(a)+'</option>'}).join("");
  sa.addEventListener("change",function(){ana=sa.value;drawStack()});
+ var su=$("sUse");if(su){su.innerHTML=Object.keys(USE).map(function(k){return '<option value="'+k+'">'+esc(USE[k].name)+'</option>'}).join("");
+  su.addEventListener("change",function(){useK=su.value;if(walkT||speaking)stopWalk();drawStack();cityLabel()})}
  $("sExp").addEventListener("input",function(e){expl=+e.target.value;drawStack()});
  $("bRot").addEventListener("click",function(){rx=62;rz=-35;expl=1;$("sExp").value=1;drawStack()});
  $("stack").addEventListener("click",function(e){var t=e.target.closest(".layer");if(t){selL=+t.dataset.l;drawStack()}});
@@ -63,7 +83,7 @@ var WALK=[["front","You ask a question in plain language."],["hall","The command
 var NS="http://www.w3.org/2000/svg",walkT=null;
 function sv(tag,at,par){var e=document.createElementNS(NS,tag);for(var k in at)e.setAttribute(k,at[k]);if(par)par.appendChild(e);return e}
 function city(){var svg=$("city");if(!svg)return;var tip=$("ctip"),wrap=svg.parentNode;
- var A=68,B=34,OX=212,OY=112;
+ var A=68,B=34,OX=212,OY=112;window.__aiosCtr=function(k){var c=CITY.filter(function(x){return x.key===k})[0];var p=ctr(c.gx,c.gy);return[p[0],p[1]-30]};
  function pts(p){return p.map(function(q){return q[0].toFixed(1)+","+q[1].toFixed(1)}).join(" ")}
  function ctr(gx,gy){return[OX+(gx-gy)*A,OY+(gx+gy)*B]}
  function dia(c,f){return[[c[0],c[1]-B*f],[c[0]+A*f,c[1]],[c[0],c[1]+B*f],[c[0]-A*f,c[1]]]}
@@ -87,19 +107,42 @@ function city(){var svg=$("city");if(!svg)return;var tip=$("ctip"),wrap=svg.pare
   sv("polygon",{class:"hi",points:pts([W,S,E,up(E),up(N),up(W)])},L);
   var w2=c.name.split(" "),ln=c.name.length>11&&w2.length>1?[w2[0],w2.slice(1).join(" ")]:[c.name],tx=sv("text",{x:mid[0],y:mid[1]+(c.roof?9:2.6)-(ln.length-1)*(c.roof?0:4)},L);
   ln.forEach(function(t,k){var s=sv("tspan",{x:mid[0],dy:k?8:0},tx);s.textContent=t});
-  function show(x,y){tip.innerHTML='<b>'+esc(c.name)+'</b><i>'+esc(c.stands)+'</i><span>'+esc(c.what)+'</span><span><b style="display:inline">Outcome:</b> '+esc(c.outcome)+'</span>';tip.style.display="block";
+  function show(x,y){var u=USE[useK],st=(u.walk||WALK).filter(function(w){return w[0]===c.key})[0];tip.innerHTML='<b>'+esc(c.name)+'</b><i>'+esc(c.stands)+'</i><span>'+esc(c.what)+'</span><span><b style="display:inline">Outcome:</b> '+esc(c.outcome)+'</span>'+(u.walk&&st?'<span class="tuc"><b style="display:inline">'+esc(u.name)+':</b> '+esc(st[1])+'</span>':'');tip.style.display="block";
    var w=wrap.clientWidth,tw=tip.offsetWidth,th=tip.offsetHeight;tip.style.left=Math.max(4,Math.min(w-tw-4,x+14))+"px";tip.style.top=Math.max(4,y-th-10<4?y+18:y-th-10)+"px"}
   g.addEventListener("pointermove",function(ev){var r=wrap.getBoundingClientRect();show(ev.clientX-r.left+wrap.scrollLeft,ev.clientY-r.top)});
   g.addEventListener("pointerleave",function(){tip.style.display="none"});
   g.addEventListener("focus",function(){var r=wrap.getBoundingClientRect(),b=g.getBoundingClientRect();show(b.left-r.left+wrap.scrollLeft+b.width/2,b.top-r.top)});
   g.addEventListener("blur",function(){tip.style.display="none"});
  });
+ routeG=sv("g",{class:"route","aria-hidden":"true"},svg);
  var bw=$("bWalk");if(bw)bw.addEventListener("click",function(){walkT?stopWalk():startWalk()});}
 function mark(key){document.querySelectorAll("#city .bld").forEach(function(b){var on=b.getAttribute("data-k")===key;b.classList.toggle("on",on);b.classList.toggle("dim",!!key&&!on)})}
-function startWalk(){var i=0,bw=$("bWalk"),out=$("walkTxt");bw.setAttribute("aria-pressed","true");bw.textContent="Stop walkthrough";
- function step(){if(i>=WALK.length){stopWalk();out.textContent="Done: a question became a governed, sourced, measured answer.";return}
-  mark(WALK[i][0]);var b=CITY.filter(function(c){return c.key===WALK[i][0]})[0];out.innerHTML='<b>Step '+(i+1)+' of '+WALK.length+' · '+esc(b.name)+' ('+esc(b.stands)+')</b><br>'+esc(WALK[i][1]);i++;walkT=setTimeout(step,2600)}
+/* ---------- 3. Narrated journey ---------- */
+var routeG=null,speaking=false,soundOn=true,synth=window.speechSynthesis||null,voice=null,runId=0;
+function pickVoice(){if(!synth)return;var v=synth.getVoices();voice=v.filter(function(x){return/en-IE/i.test(x.lang)})[0]||v.filter(function(x){return/en-GB/i.test(x.lang)})[0]||v.filter(function(x){return/^en/i.test(x.lang)})[0]||null}
+if(synth){pickVoice();if(synth.addEventListener)synth.addEventListener("voiceschanged",pickVoice);else synth.onvoiceschanged=pickVoice}
+function say(text,done){if(!soundOn||!synth){setTimeout(done,3200);return}
+ var u;try{u=new SpeechSynthesisUtterance(text)}catch(e){setTimeout(done,3200);return}
+ var fin=false,guard;u.rate=1;u.pitch=1;if(voice){u.voice=voice;u.lang=voice.lang}else u.lang="en-GB";
+ function end(){if(fin)return;fin=true;clearTimeout(guard);setTimeout(done,450)}
+ u.onend=end;u.onerror=end;guard=setTimeout(end,Math.max(4000,text.length*95));speaking=true;try{synth.speak(u)}catch(e){end()}}
+function cityLabel(){var u=USE[useK],t=$("cityUse");if(t)t.textContent=u.walk?u.name+": "+u.title:"";var bw=$("bWalk");if(bw&&!walkT)bw.textContent=u.walk?"Play the "+u.name.toLowerCase()+" journey":"Follow a question through the city";
+ var out=$("walkTxt");if(out&&!walkT)out.textContent=u.walk?"Press play to follow a "+u.name.toLowerCase()+" use case through the city: "+u.title.toLowerCase()+".":"Press the button to watch a request travel from question to governed, measured answer.";
+ if(routeG)routeG.innerHTML=""}
+function drawRoute(steps,upto){if(!routeG||!window.__aiosCtr)return;routeG.innerHTML="";var p=steps.slice(0,upto+1).map(function(s){return window.__aiosCtr(s[0])});
+ if(p.length>1)sv("polyline",{points:p.map(function(q){return q[0].toFixed(1)+","+q[1].toFixed(1)}).join(" "),fill:"none",stroke:"#5fdcee","stroke-width":2,"stroke-dasharray":"5 4","stroke-linecap":"round",opacity:.9},routeG);
+ p.forEach(function(q,i){var c=sv("circle",{cx:q[0],cy:q[1],r:i===p.length-1?7:5,fill:i===p.length-1?"#5fdcee":"#0a1017",stroke:"#5fdcee","stroke-width":1.5},routeG);var t=sv("text",{x:q[0],y:q[1]+2.4,class:"rn",fill:i===p.length-1?"#0a1017":"#5fdcee"},routeG);t.textContent=String(i+1)})}
+function startWalk(){var u=USE[useK],steps=u.walk||WALK,i=0,bw=$("bWalk"),out=$("walkTxt"),id=++runId;bw.setAttribute("aria-pressed","true");bw.textContent="Stop the journey";
+ if(synth)synth.cancel();
+ function step(){if(id!==runId)return;if(i>=steps.length){var fin=u.walk?"Journey complete. "+u.title+": governed, sourced and measured.":"Done: a question became a governed, sourced, measured answer.";out.textContent=fin;say(fin,function(){if(id===runId)stopWalk(true)});return}
+  var s=steps[i],b=CITY.filter(function(c){return c.key===s[0]})[0];mark(s[0]);drawRoute(steps,i);
+  out.innerHTML='<b>Step '+(i+1)+' of '+steps.length+' · '+esc(b.name)+' ('+esc(b.stands)+')</b><br>'+esc(s[1]);
+  var line=(i===0&&u.walk?u.name+". "+u.title+". ":"")+"Step "+(i+1)+", the "+b.name+". "+s[1];i++;
+  walkT=1;say(line,function(){if(id===runId)walkT=setTimeout(step,250)})}
  step()}
-function stopWalk(){clearTimeout(walkT);walkT=null;mark(null);var bw=$("bWalk");bw.setAttribute("aria-pressed","false");bw.textContent="Follow a question through the city"}
-initStack();city();
+function stopWalk(keepRoute){runId++;clearTimeout(walkT);walkT=null;speaking=false;if(synth)synth.cancel();mark(null);if(!keepRoute&&routeG)routeG.innerHTML="";var bw=$("bWalk");bw.setAttribute("aria-pressed","false");var u=USE[useK];bw.textContent=u.walk?"Play the "+u.name.toLowerCase()+" journey":"Follow a question through the city"}
+function initSound(){var bs=$("bSound");if(!bs)return;if(!synth){bs.disabled=true;bs.textContent="Narration not supported in this browser";soundOn=false;return}
+ bs.addEventListener("click",function(){soundOn=!soundOn;bs.setAttribute("aria-pressed",String(soundOn));bs.textContent=soundOn?"Narration: on":"Narration: off";if(!soundOn&&synth)synth.cancel()})}
+window.addEventListener("pagehide",function(){if(synth)synth.cancel()});
+initStack();city();initSound();cityLabel();
 })();

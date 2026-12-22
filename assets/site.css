@@ -188,3 +188,9 @@ section:not(.band)+section:not(.band){padding-top:4px}
 .sm-l b{font:700 2rem "Space Grotesk",sans-serif;color:var(--c)}.sm-l span{font-size:.85rem;color:var(--muted)}.sm-l.on{background:var(--surface2);box-shadow:0 0 0 2px var(--c)}
 .sm-goal{margin-top:14px}.sm-g{font-size:1.1rem;line-height:1.9;color:var(--ink)}.sm-g span{border-bottom:3px solid var(--c);padding:1px 2px;cursor:pointer}.sm-g span.on{background:var(--surface2);border-radius:4px 4px 0 0}
 @media(max-width:760px){.pr{grid-template-columns:1fr}.pr-list{grid-template-columns:1fr}.fd-cols{padding:12px 0;gap:8px}.fd-col{min-height:120px}.sm{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.sm-l b{font-size:1.4rem}.sm-l span{font-size:.7rem}}
+
+.det .uc{border-top:1px solid var(--line);padding-top:10px;margin-top:6px}
+#ctip .tuc{border-top:1px solid rgba(255,255,255,.15);padding-top:6px;margin-top:4px}
+.cuse{color:var(--accent2);font-weight:600;font-size:.9rem}
+#city .route text.rn{font:700 6px Inter,sans-serif;stroke:none;text-anchor:middle;pointer-events:none}
+#city .route{pointer-events:none}
