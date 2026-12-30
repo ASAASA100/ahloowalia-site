@@ -1,4 +1,4 @@
-/* PPX briefings v1.9: code-gated personal briefing. Content comes only from Supabase after a valid code. */
+/* PPX briefings v1.10: code-gated briefings and private Office downloads. */
 (function(){
 'use strict';
 var API='https://enkwzrurcvqhzsplvvnt.supabase.co/rest/v1/rpc/', KEY='sb_publishable_9ghwyNPw5C9Mc3q7fUQoaQ_37mBbbpa';
@@ -16,11 +16,48 @@ $('loginForm').addEventListener('submit',function(e){e.preventDefault();var r=($
  b.disabled=true;b.textContent='Checking…';m.textContent='';
  rpc('ppx_login',{p_slug:r,p_code:c}).then(function(res){
   if(!res||!res.ok){m.textContent='This link or code is not active. Please contact Ajit at ajit@ahloowalia.com.';return}
-  S=res;store(S);render();
+  S=res;S.slug=r.toLowerCase();store(S);render();
  }).catch(function(){m.textContent='Could not reach the briefing service. Please try again in a moment.'})
  .then(function(){b.disabled=false;b.textContent='Open briefing'})});
 var TABS0=[['overview','Overview'],['governance','Governance'],['responsible','Responsible AI'],['workflow','Workflow & Delivery'],['next','Next steps']],TABS=TABS0;
 function secs(list){return (list||[]).map(function(x){return '<div class="card reveal in"><h3>'+esc(x.h)+'</h3><p>'+esc(x.p)+'</p></div>'}).join('')}
+var officeTypes={
+  pptx:'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+};
+function officeType(file){
+  var match=file&&typeof file.name==='string'&&file.name.match(/^[a-z0-9][a-z0-9.-]{0,119}\.(pptx|docx)$/i);
+  return match&&officeTypes[match[1].toLowerCase()];
+}
+function downloadsHTML(c){
+  var files=(c.downloads||[]).filter(officeType);
+  if(!files.length)return '';
+  return '<h2 style="margin-top:34px">Downloads</h2><div class="grid g2">'+files.map(function(file,i){
+    return '<div class="card"><h3>'+esc(file.title)+'</h3><p>'+esc(file.description)+'</p>'+
+      '<button class="btn" type="button" data-office-download="'+i+'">Download '+esc(file.name.split('.').pop().toUpperCase())+'</button></div>';
+  }).join('')+'</div><p id="downloadStatus" class="note" role="status"></p>';
+}
+function downloadOffice(file){
+  var type=officeType(file);
+  if(!type||typeof file.base64!=='string')throw new Error('Invalid attachment');
+  var decoded=atob(file.base64);
+  if(decoded.slice(0,4)!=='PK\x03\x04')throw new Error('Invalid Office package');
+  var bytes=Uint8Array.from(decoded,function(ch){return ch.charCodeAt(0)});
+  var url=URL.createObjectURL(new Blob([bytes],{type:type})),link=document.createElement('a');
+  link.href=url;link.download=file.name;
+  document.body.appendChild(link);
+  try{link.click()}finally{link.remove();setTimeout(function(){URL.revokeObjectURL(url)},30000)}
+}
+function sourceList(pg){
+  var links=(pg.sources||[]).map(function(src){
+    try {
+      var u=new URL(src.url);
+      if(u.protocol==='https:')return '<li><a href="'+esc(u.href)+'">'+esc(src.label)+'</a></li>';
+    }catch(e){}
+    return '';
+  }).join('');
+  return links?'<h3 style="margin-top:22px">Primary sources</h3><ul class="heard">'+links+'</ul>':'';
+}
 function roadmapHTML(c){var h='';var R=c.roadmap||{},TR=R.tracks||[],IT=R.items||[],MS=R.milestones||[];
   var pc=function(d){return ((d-1)/40*100).toFixed(3)};
   h+='<h2>'+esc(R.title||'Your 40-day roadmap')+'</h2><p style="margin-bottom:16px">'+esc(R.intro||'')+'</p>';
@@ -33,7 +70,7 @@ function roadmapHTML(c){var h='';var R=c.roadmap||{},TR=R.tracks||[],IT=R.items|
 return h}
 function view(k){var c=S.content||{},h='';
  if(k==='overview'){
-  h+='<h2>What I heard</h2><ul class="heard">'+(c.heard||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>';
+  h+='<h2>What I heard</h2><ul class="heard">'+(c.heard||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'+downloadsHTML(c);
   if(c.video&&c.video.url)h+='<h2 style="margin-top:34px">A short video for you</h2><video class="bvid" id="bvid" controls preload="metadata" src="'+esc(c.video.url)+'"></video>';
   if(c.principles){h+='<h2 style="margin-top:34px">How the 40 days work</h2><div class="grid g2">'+secs(c.principles)+'</div>';
    h+='<h2 style="margin-top:34px">How we will know it worked</h2><div class="tw"><table class="t"><thead><tr><th>Measure</th><th>How</th><th>Day-40 target</th></tr></thead><tbody>'+(c.measures||[]).map(function(x){return '<tr><td><strong style="color:var(--ink)">'+esc(x.name)+'</strong></td><td>'+esc(x.measure)+'</td><td>'+esc(x.target)+'</td></tr>'}).join('')+'</tbody></table></div>';
@@ -64,7 +101,7 @@ function view(k){var c=S.content||{},h='';
    var nL=L.length;h+='<div class="lad" role="list" aria-label="Learning path: '+nL+' levels" style="--n:'+nL+'">'+L.map(function(x,i){return '<div class="lad-col" role="listitem"><div class="lad-step'+(x.beyond?' lad-beyond':'')+'" style="min-height:'+(nL>1?Math.round(300+i*260/(nL-1)):560)+'px"><div class="lad-day">'+esc(x.day)+'</div><div class="lad-lv">Level '+(i+1)+'</div><h3>'+esc(x.name)+'</h3><p>'+esc(x.can)+'</p><p class="lad-ev"><strong>Evidence:</strong> '+esc(x.evidence)+'</p></div><div class="lad-stage">'+esc(x.stage||'')+'</div></div>'}).join('')+'</div>';
    if(pg.ladderNote)h+='<p class="note" style="margin-top:14px">'+esc(pg.ladderNote)+'</p>';
   } else h+='<div class="grid g3">'+secs(pg.sections)+'</div>';
-  h+='<div class="foryou"><h3>For you</h3><ul class="heard">'+(pg.forYou||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>';
+  h+='<div class="foryou"><h3>For you</h3><ul class="heard">'+(pg.forYou||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'+sourceList(pg);
   var pub={governance:'governance.html',responsible:'responsible-ai.html',workflow:'workflow-delivery.html'}[k];
   if(pub)h+='<p style="margin-top:18px">Background reading: <a href="../'+pub+'">the public guide</a>.</p>';
  }
@@ -81,6 +118,16 @@ function render(){var c=S.content||{},m=c.meta||{},hero=c.hero||{};TABS=(c.tabs&
  show('overview');}
 var marks={};
 function bind(){var cta=$('cta');if(cta)cta.addEventListener('click',function(){track('cta_click','next')});
+ var status=$('downloadStatus');if(status){
+  var files=(S.content.downloads||[]).filter(officeType);
+  $('bview').querySelectorAll('[data-office-download]').forEach(function(button){
+   button.addEventListener('click',function(){
+    status.textContent='';
+    try{downloadOffice(files[+button.dataset.officeDownload])}
+    catch(e){status.textContent='This download could not be opened. Please contact Ajit.'}
+   });
+  });
+ }
  var rx=$('rmx');if(rx){var c2=(S.content||{}).roadmap||{},IT2=c2.items||[],MS2=c2.milestones||[],TN={};(c2.tracks||[]).forEach(function(t){TN[t.k]=t.n});
   var det=function(x,lab){$('rmdet').innerHTML='<p class="note" style="margin:0 0 6px">'+esc(lab)+'</p><h3>'+esc(x.n)+'</h3><p><strong style="color:var(--ink)">What happens:</strong> '+esc(x.w)+'</p>'+(x.o?'<p><strong style="color:var(--ink)">You come away with:</strong> '+esc(x.o)+'</p>':'')+(x.sp?'<p><strong style="color:var(--ink)">My support:</strong> '+esc(x.sp)+'</p>':'')};
   rx.addEventListener('click',function(e){var b=e.target.closest('[data-id],[data-ms]');if(!b)return;
@@ -105,5 +152,8 @@ function bind(){var cta=$('cta');if(cta)cta.addEventListener('click',function(){
   var sm=$('sm'),SM=(PP.smart||{}).parts||[];if(sm){var sd=function(i){sm.querySelectorAll('.sm-l').forEach(function(b){b.classList.toggle('on',+b.dataset.si===i)});$('smg').querySelectorAll('[data-gi]').forEach(function(g){g.classList.toggle('on',+g.dataset.gi===i)});var x=SM[i];$('smdet').innerHTML='<strong style="color:var(--ink)">'+esc(x.w)+':</strong> '+esc(x.q)};sm.addEventListener('click',function(e){var b=e.target.closest('[data-si]');if(b)sd(+b.dataset.si)});$('smg').addEventListener('click',function(e){var g=e.target.closest('[data-gi]');if(g)sd(+g.dataset.gi)});sd(0)}}
  var v=$('bvid');if(v){v.addEventListener('play',function(){track('video_play','overview')});
   v.addEventListener('timeupdate',function(){if(!v.duration)return;var p=Math.floor(v.currentTime/v.duration*4)*25;if(p>0&&!marks[p]){marks[p]=1;track('video_progress','overview',p)}})}}
-var prev=load();if(prev&&prev.token){var exp=+String(prev.token).split('.')[2]||0;if(exp*1000>Date.now()){S=prev;render()}else store(null)}
+var prev=load();if(prev&&prev.token){
+ var exp=+String(prev.token).split('.')[2]||0;
+ if(exp*1000>Date.now()&&ref&&prev.slug===ref.trim().toLowerCase()){S=prev;render()}else store(null)
+}
 })();
